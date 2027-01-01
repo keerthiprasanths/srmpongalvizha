@@ -161,7 +161,7 @@ const people=c=>c.people.map(([n,p])=>`<div class="person"><span>${n}<br><b>${p}
 const utc=(c,add)=>new Date(Date.UTC(2027,0,+DATE[c.id],c.hh,c.mm+add)-19800000).toISOString().replace(/[-:]|\.\d+/g,'');
 const cal=c=>{if(!DATE[c.id])return '';const q=new URLSearchParams({action:'TEMPLATE',text:'SRM Pongal 2027 - '+c.en,dates:utc(c,0)+'/'+utc(c,60),location:c.venue});return `<a class="btn shine" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${q}">${t(21)}</a> <button data-ics="${c.id}">iPhone (.ics)</button>`};
 const boxes=()=>`<div class="boxes">${D.C.map((c,i)=>`<button class="box shine ${i==6?'wide':''}" style="--c:${c.col};animation-delay:${i*.08}s" data-go="c-${c.id}"><span class="ph">${BOXIMG[c.id]?`<img src="${BOXIMG[c.id]}" alt="" onerror="this.remove()">`:''}</span>${name(c)}<small>${when(c)}</small></button>`).join('')}</div>`;
-const back=h=>`<div class="sec"><button class="shine" data-back>${t(10)}</button> <button data-go="">${t(22)}</button>${h}</div>`;
+const back=h=>`<div class="sec"><button class="shine nb" data-back>← ${t(10)}</button> <button class="shine nh" data-go="">⌂ ${t(22)}</button>${h}</div>`;
 const cup=()=>`<div class="cup"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 10h44v24c0 30-44 30-44 0zM45 56h10v18H45zM30 74h40v14H30z" fill="#7d0d1b"/><path d="M28 18H12c0 20 8 26 20 27M72 18h16c0 20-8 26-20 27" fill="none" stroke="#7d0d1b" stroke-width="6"/><path d="M50 17l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffffff"/></svg>${t(15)}</div><div class="big" style="margin:16px;text-align:center">${t(6)}<b>${money(TOTAL)}</b></div>`;
 const ytid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];
 const media=(p,i)=>!p?`<span>Instagram poster ${i+1}<br>1080 × 1350</span>`:ytid(p)?`<iframe src="https://www.youtube-nocookie.com/embed/${ytid(p)}" title="Video ${i+1}" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<img class="d-block w-100" src="${p}" alt="${t(17)} (${i+1})" onerror="this.replaceWith(this.alt)">`;
@@ -184,8 +184,8 @@ const YT='<svg class="yt" viewBox="0 0 24 18" aria-hidden="true"><rect width="24
 const tel=(n,p)=>`<a class="tel" href="tel:+91${p}"><span>${n}</span><b>📞 ${p}</b></a>`;
 const footer=()=>{const T=L=='ta';return `<div class="fg">
 <div class="fl"><h3>${T?'பணியாளர் ஒருங்கிணைப்பாளர்':'PVTM staff coordinator'}</h3>${tel(T?'பாலசுப்ரமணி':'Balasubramani','8778942532')}<h3>${T?'மாணவர் பொறுப்பாளர்கள்':'PVTM student in-charge'}</h3>${tel('Keerthiprasanth','9345522316')}${tel('Dayanidhi','9445988503')}</div>
-<div class="fc"><p class="say">${T?'தமிழால் இணைவோம், உழவைப் போற்றுவோம்!':'United by Tamil, we honour our farmers.'}</p><div class="social"><a href="${INSTA}" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><a href="${YOUTUBE}" target="_blank" rel="noopener" aria-label="YouTube">${YT}</a></div>${form('main').replace(only(),'')}</div>
-<div class="fr"><h3>${T?'தொடர்புக்கு':'Reach us'}</h3><a href="mailto:pvm.tamilmandram@srmist.edu.in">pvm.tamilmandram@<wbr>srmist.edu.in</a><p>${T?'5-ஆம் தளம், அறை எண் 518, 520, பல்கலைக்கழக நிர்வாகக் கட்டடம்':'5th Floor, Room No. 518, 520, University Admin Building'}</p></div></div>
+<div class="fc"><p class="say">${T?'தமிழால் இணைவோம், உழவைப் போற்றுவோம்!':'United by Tamil, we honour our farmers.'}</p>${form('main').replace(only(),'')}</div>
+<div class="fr"><h3>${T?'தொடர்புக்கு':'Reach us'}</h3><a class="mail" href="mailto:pvm.tamilmandram@srmist.edu.in"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="3"/><path d="M2 3l10 8 10-8"/></svg> pvm.tamilmandram@<wbr>srmist.edu.in</a><p>${T?'5-ஆம் தளம், அறை எண் 518, 520, பல்கலைக்கழக நிர்வாகக் கட்டடம்':'5th Floor, Room No. 518, 520, University Admin Building'}</p><div class="social"><a href="${INSTA}" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><a href="${YOUTUBE}" target="_blank" rel="noopener" aria-label="YouTube">${YT}</a></div></div></div>
 <p class="by">${T?'SRM மாணவர்களுக்கு மட்டும் · PVTM மாணவர்களால் வடிவமைக்கப்பட்டது':'For SRM students only · Designed by PVTM students'} © 2027</p>`};
 // COUNTDOWN targets (India time)
 // INSTAGRAM POSTERS (1080 x 1350): paste image links between the quotes
@@ -287,4 +287,20 @@ backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) satu
 svg.ig{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;border-radius:6px;background:linear-gradient(45deg,#f9a826,#e1306c,#833ab4)}svg.yt{width:26px;height:20px}
 #ft .btn,#ft button{min-height:32px;font-size:11px;padding:3px 12px}#ft .by{text-align:center;font-size:10px;margin-top:6px;padding-top:4px;border-top:1px solid #fff4dc33}
 </style>
+<style>
+#reg{overflow:hidden}
+.press{animation:press .45s ease!important}@keyframes press{35%{transform:scale(.86)}70%{transform:scale(1.07)}}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fffc;pointer-events:none;animation:rip .45s ease-out forwards}@keyframes rip{to{transform:scale(18);opacity:0}}
+.sec>button.nb,body:not(.in) .sec button.nb{background:#ffc43d;color:#3d0a10}
+.sec>button.nh,body:not(.in) .sec button.nh{background:#14703a;color:#fff}
+#ft .social{justify-content:flex-end;margin-top:2px}#ft .social a{justify-content:flex-end;min-width:32px}
+#ft a.mail{color:#6cb8ff;text-decoration:underline}
+.mail svg{width:14px;height:11px;fill:none;stroke:#6cb8ff;stroke-width:2;vertical-align:-1px}
+</style>
+<script>
+// Register buttons: show the click animation, then open the form
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="forms.gle"]');if(!a)return;e.preventDefault();
+const r=a.getBoundingClientRect(),d=document.createElement('i');d.className='ripple';d.style.left=(e.clientX?e.clientX-r.left:r.width/2)+'px';d.style.top=(e.clientY?e.clientY-r.top:r.height/2)+'px';
+a.append(d);a.classList.add('press');setTimeout(()=>{d.remove();a.classList.remove('press');location.href=a.href},450)});
+</script>
 </body></html>
